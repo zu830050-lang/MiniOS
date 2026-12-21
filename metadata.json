@@ -1,0 +1,6 @@
+{
+  "name": "MiniOS",
+  "description": "Advanced Interactive Operating System Simulator with a C++ algorithm engine, Windows 11-inspired desktop workspace, SQLite persistence, and interactive visualizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

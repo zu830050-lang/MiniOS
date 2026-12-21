@@ -1,0 +1,224 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Segoe UI Variable', 'Segoe UI', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Light Mode Fluent Design Tokens */
+    --win-desktop: #e9eff6;
+    --win-surface: #ffffff;
+    --win-surface-secondary: #f3f6fa;
+    --win-surface-hover: #eef2f7;
+    --win-window-bg: rgba(255, 255, 255, 0.92);
+    --win-titlebar-bg: rgba(243, 246, 250, 0.88);
+    --win-acrylic: rgba(246, 249, 253, 0.82);
+    --win-mica: rgba(255, 255, 255, 0.78);
+    --win-text-primary: #1b1f24;
+    --win-text-secondary: #687386;
+    --win-border: #dce3ec;
+    --win-border-strong: #c8d2e0;
+    --win-accent: #0078d4;
+    --win-accent-hover: #106ebe;
+    --win-accent-soft: rgba(0, 120, 212, 0.12);
+    --win-success: #168b55;
+    --win-warning: #b7791f;
+    --win-error: #d83b3b;
+    --win-shadow-window: 0 20px 50px rgba(15, 23, 42, 0.16), 0 2px 10px rgba(15, 23, 42, 0.08);
+    --win-shadow-flyout: 0 16px 40px rgba(15, 23, 42, 0.18), 0 1px 4px rgba(15, 23, 42, 0.08);
+    --win-scrollbar: rgba(104, 115, 134, 0.28);
+    --win-scrollbar-hover: rgba(104, 115, 134, 0.48);
+    --win-chart-grid: rgba(104, 115, 134, 0.18);
+    --win-chart-axis: #687386;
+    --win-radius-window: 12px;
+    --win-radius-card: 10px;
+    --win-radius-control: 8px;
+    --win-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark {
+    /* Dark Mode Fluent Design Tokens */
+    --win-desktop: #101318;
+    --win-surface: #1b1f27;
+    --win-surface-secondary: #252b35;
+    --win-surface-hover: #2d3542;
+    --win-window-bg: rgba(32, 38, 48, 0.94);
+    --win-titlebar-bg: rgba(27, 31, 39, 0.92);
+    --win-acrylic: rgba(27, 31, 39, 0.84);
+    --win-mica: rgba(32, 38, 48, 0.80);
+    --win-text-primary: #f3f5f8;
+    --win-text-secondary: #a5adba;
+    --win-border: #343b47;
+    --win-border-strong: #454e5e;
+    --win-accent: #2997e8;
+    --win-accent-hover: #3ca3ee;
+    --win-accent-soft: rgba(41, 151, 232, 0.16);
+    --win-success: #35b779;
+    --win-warning: #e8ae45;
+    --win-error: #e45d63;
+    --win-shadow-window: 0 24px 60px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --win-shadow-flyout: 0 20px 48px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --win-scrollbar: rgba(165, 173, 186, 0.25);
+    --win-scrollbar-hover: rgba(165, 173, 186, 0.45);
+    --win-chart-grid: rgba(165, 173, 186, 0.14);
+    --win-chart-axis: #a5adba;
+  }
+
+  /* Accent color overrides */
+  [data-accent="emerald"] {
+    --win-accent: #168b55;
+    --win-accent-hover: #137648;
+    --win-accent-soft: rgba(22, 139, 85, 0.14);
+  }
+  .dark[data-accent="emerald"] {
+    --win-accent: #35b779;
+    --win-accent-hover: #46c88a;
+    --win-accent-soft: rgba(53, 183, 121, 0.18);
+  }
+  [data-accent="indigo"] {
+    --win-accent: #4f46e5;
+    --win-accent-hover: #4338ca;
+    --win-accent-soft: rgba(79, 70, 229, 0.14);
+  }
+  .dark[data-accent="indigo"] {
+    --win-accent: #818cf8;
+    --win-accent-hover: #939dfb;
+    --win-accent-soft: rgba(129, 140, 248, 0.18);
+  }
+  [data-accent="amber"] {
+    --win-accent: #c27803;
+    --win-accent-hover: #a66502;
+    --win-accent-soft: rgba(194, 120, 3, 0.14);
+  }
+  .dark[data-accent="amber"] {
+    --win-accent: #e8ae45;
+    --win-accent-hover: #f0bc5e;
+    --win-accent-soft: rgba(232, 174, 69, 0.18);
+  }
+  [data-accent="rose"] {
+    --win-accent: #d83b3b;
+    --win-accent-hover: #be2f2f;
+    --win-accent-soft: rgba(216, 59, 59, 0.14);
+  }
+  .dark[data-accent="rose"] {
+    --win-accent: #e45d63;
+    --win-accent-hover: #ec7479;
+    --win-accent-soft: rgba(228, 93, 99, 0.18);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--win-desktop);
+    color: var(--win-text-primary);
+    overflow: hidden;
+    transition: background-color var(--win-transition-fast), color var(--win-transition-fast);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fluent Surface Utilities */
+.win-surface {
+  background-color: var(--win-surface);
+  border-color: var(--win-border);
+  color: var(--win-text-primary);
+}
+
+.win-surface-secondary {
+  background-color: var(--win-surface-secondary);
+  border-color: var(--win-border);
+  color: var(--win-text-primary);
+}
+
+.win-acrylic {
+  background-color: var(--win-acrylic);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.win-window {
+  background-color: var(--win-window-bg);
+  backdrop-filter: blur(28px) saturate(1.3);
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  box-shadow: var(--win-shadow-window);
+}
+
+.win-flyout {
+  background-color: var(--win-window-bg);
+  backdrop-filter: blur(32px) saturate(1.5);
+  -webkit-backdrop-filter: blur(32px) saturate(1.5);
+  box-shadow: var(--win-shadow-flyout);
+}
+
+.win-accent-bg {
+  background-color: var(--win-accent);
+  color: #ffffff;
+}
+
+.win-accent-bg:hover {
+  background-color: var(--win-accent-hover);
+}
+
+/* Lightweight Fluent Micro-Interactions */
+@keyframes winPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.965) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes winFlyoutUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-win-open {
+  animation: winPopIn 170ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-win-flyout {
+  animation: winFlyoutUp 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-win-open,
+  .animate-win-flyout {
+    animation: none;
+  }
+}
+
+/* Theme-Aware Fluent Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--win-scrollbar);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--win-scrollbar-hover);
+}
